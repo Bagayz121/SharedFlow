@@ -23,6 +23,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.sharedflow.ui.theme.SharedFlowTheme
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 
 class MainActivity : ComponentActivity() {
@@ -79,7 +80,13 @@ fun MainScreen(
 @Composable
 fun GreetingPreview() {
     SharedFlowTheme {
-        val viewModel: DemoViewModel = viewModel()
-        MainScreen(sharedFlow = viewModel.sharedFlow)
+        val previewFlow = remember {
+            MutableSharedFlow<Int>(replay = 3).apply {
+                tryEmit(1)
+                tryEmit(2)
+                tryEmit(3)
+            }
+        }
+        MainScreen(sharedFlow = previewFlow)
     }
 }
